@@ -2,6 +2,7 @@
 
 <div align="center">
   <p>A polished Minesweeper experience crafted for desktop and mobile browsers</p>
+  <p><a href="https://zenvertao.github.io/minesweeper-game/">🎮 Live Demo</a></p>
   <p>English | <a href="README.md">中文</a></p>
 </div>
 
@@ -10,7 +11,7 @@
 - Centered restart overlay with subtle blur and contextual action text
 - Local leaderboard that records best times and lets you rename entries inline
 - Consistent light/dark themes, including tuned colors for tiles, numbers, mines, and flags
-- Developer mode: append `?dev=1` to unlock custom presets and the answer overlay (hidden by default)
+- Developer mode: append `?dev=1` to unlock custom presets and the Backquote answer overlay
 
 ## 🎮 Controls
 - Desktop
