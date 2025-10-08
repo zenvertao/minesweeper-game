@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>扫雷 Minesweeper</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="toolbar" role="banner">
+        <div class="brand">
+          <h1 class="title">扫雷</h1>
+          <p class="tagline">标记所有地雷，用最短时间完成排查。</p>
+        </div>
+        <section class="controls" aria-label="游戏控制">
+          <div class="preset-select">
+            <label for="preset-select" class="preset-select__label">难度</label>
+            <div class="preset-select__control">
+              <select id="preset-select" aria-label="难度选择">
+                <option value="beginner">初级</option>
+                <option value="intermediate">中级</option>
+                <option value="expert">高级</option>
+                <option value="custom" hidden>自定义</option>
+              </select>
+              <span class="preset-select__chevron" aria-hidden="true">▾</span>
+            </div>
+          </div>
+          <form class="custom-form desktop-only" aria-label="自定义参数" hidden>
+            <label>
+              行
+              <input type="number" name="rows" min="4" max="30" value="9" aria-label="自定义行数" required />
+            </label>
+            <label>
+              列
+              <input type="number" name="cols" min="4" max="30" value="9" aria-label="自定义列数" required />
+            </label>
+            <label>
+              雷
+              <input type="number" name="mines" min="1" value="10" aria-label="自定义地雷数量" required />
+            </label>
+            <button type="submit">应用</button>
+          </form>
+          <div class="controls-row">
+            <button type="button" class="view-leaderboard" aria-label="查看排行榜">排行榜</button>
+            <button type="button" class="theme-toggle" aria-label="切换主题" title="切换主题">○</button>
+          </div>
+        </section>
+      </header>
+
+      <section class="hud" aria-label="状态栏">
+        <output class="counter" id="mine-counter" aria-live="polite">雷: 010</output>
+        <div class="status" id="status" aria-live="polite"></div>
+        <output class="timer" id="timer" aria-live="polite">时间: 000</output>
+      </section>
+
+      <div class="body-layout">
+        <section class="board-wrapper" aria-label="游戏区域">
+          <div class="board-area">
+            <div id="board-cover" class="board-cover" hidden aria-hidden="true">
+              <button type="button" id="board-cover-action" class="restart board-cover__action">重新开始</button>
+            </div>
+            <div class="board" id="board" role="grid" aria-label="扫雷棋盘"></div>
+            <div id="board-answer-overlay" class="board-answer-overlay" hidden aria-hidden="true"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div id="leaderboard-overlay" class="leaderboard-overlay" hidden aria-hidden="true">
+      <div class="leaderboard-overlay__backdrop"></div>
+      <div class="leaderboard-overlay__dialog" role="dialog" aria-modal="true" aria-labelledby="leaderboard-overlay-title">
+        <header class="leaderboard-overlay__header">
+          <h2 id="leaderboard-overlay-title">恭喜上榜！</h2>
+          <p id="leaderboard-overlay-message" class="leaderboard-overlay__message"></p>
+          <p id="leaderboard-overlay-subtitle" class="leaderboard-overlay__subtitle"></p>
+        </header>
+        <form id="nickname-form" class="leaderboard-overlay__form" aria-label="记录昵称">
+          <div class="leaderboard-nickname-view" id="nickname-display" hidden>
+            <span class="leaderboard-nickname-label">昵称：</span>
+            <span class="leaderboard-nickname-value" id="nickname-display-value"></span>
+            <button type="button" id="nickname-edit-button" class="leaderboard-nickname-edit-btn">编辑</button>
+          </div>
+          <div class="leaderboard-nickname-edit" id="nickname-edit-block">
+            <label class="leaderboard-nickname-field">
+              昵称
+              <input id="nickname-input" type="text" maxlength="18" placeholder="输入昵称" />
+            </label>
+            <div class="leaderboard-nickname-actions">
+              <button type="submit">保存</button>
+              <button type="button" id="nickname-cancel-button">取消</button>
+            </div>
+          </div>
+        </form>
+        <ol id="leaderboard-overlay-list" class="leaderboard-list"></ol>
+        <p id="leaderboard-overlay-empty" class="leaderboard-overlay__empty" hidden>暂无记录，快来创造首个成绩！</p>
+        <button type="button" id="leaderboard-overlay-close" class="leaderboard-overlay__close">继续游戏</button>
+      </div>
+    </div>
+
+    <script type="module" src="assets/js/main.js"></script>
+  </body>
+</html>
